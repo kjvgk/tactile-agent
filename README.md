@@ -11,6 +11,10 @@ It shows you every change before it touches a file, and it stops when it reaches
 
 Windows · macOS · Linux
 
+<a href="docs/images/tactile.mp4"><img src="docs/images/tactile-video.webp" alt="Tactile video: ask for a page, check the change, preview it, set a spend limit" width="900"></a>
+
+<sub>Click the video to watch it with sound.</sub>
+
 [Install](#install) · [First steps](#first-steps) · [What it can do](#what-it-can-do) · [Your data](#your-data-and-keys) · [Build it](#build-the-apps)
 
 <img src="docs/images/review.png" alt="Tactile showing a proposed change with Approve and Reject buttons" width="900">
