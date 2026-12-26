@@ -15,6 +15,8 @@ On the repository page, choose the gear next to **About**.
 
 ## 3. Make a release
 
+On GitHub, choose **Releases > Draft a new release**, type a new tag such as `v2.0.0`, and publish. Or push the tag yourself:
+
 ```bash
 git tag v2.0.0
 git push origin v2.0.0

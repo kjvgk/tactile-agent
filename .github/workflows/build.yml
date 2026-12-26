@@ -1,6 +1,6 @@
 # Builds Tactile for Windows, macOS and Linux.
 #   Try it:   Actions tab > Build apps > Run workflow. The apps appear under "Artifacts".
-#   Release:  git tag v2.0.0 && git push origin v2.0.0. The apps are attached to a new release.
+#   Release:  publish a release on GitHub with a new tag such as v2.0.0, or push that tag. The apps are attached to it.
 name: Build apps
 
 on:
@@ -60,6 +60,10 @@ jobs:
           path: out
           merge-multiple: true
       - run: cd out && sha256sum * > SHA256SUMS.txt
-      - run: gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" --generate-notes
+      - name: Attach the apps to the release, and make the release if there is none
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" out/* --clobber
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
